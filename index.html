@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المبرمج مصطفى عبد سعدون | مهندس برمجيات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --light: #f1f6f9;
+            --gradient-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            --gradient-secondary: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+            --gradient-accent: linear-gradient(90deg, #e94560 0%, #ff6b9d 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.25);
+            --radius: 15px;
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--primary);
+            color: var(--light);
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(15, 52, 96, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(22, 33, 62, 0.15) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particles-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--highlight);
+            opacity: 0.2;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--highlight);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2e63;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* شريط التقدم */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--gradient-accent);
+            z-index: 1000;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px var(--highlight);
+        }
+
+        /* القائمة العلوية */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 0;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            background: rgba(26, 26, 46, 0.85);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--highlight);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 10px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 100;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: var(--light);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* قسم المقدمة */
+        .hero {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: var(--gradient-primary);
+            clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            color: #b8c1ec;
+            margin-bottom: 25px;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .title::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background: var(--highlight);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #b8c1ec;
+            max-width: 90%;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: 0 10px 20px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid var(--highlight);
+        }
+
+        .btn-secondary:hover {
+            background: var(--highlight);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .floating-card {
+            width: 350px;
+            height: 450px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            animation: float-card 6s ease-in-out infinite;
+        }
+
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .floating-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .card-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            background: rgba(15, 52, 96, 0.3);
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--highlight);
+            margin-bottom: 25px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: avatar-shine 3s infinite;
+        }
+
+        @keyframes avatar-shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .floating-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--highlight);
+            opacity: 0.7;
+            animation: float-icon 10s infinite linear;
+        }
+
+        @keyframes float-icon {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 100px) rotate(360deg); }
+        }
+
+        /* قسم البوتات */
+        .bots {
+            background: var(--gradient-secondary);
+            position: relative;
+        }
+
+        .bots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .bot-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            padding: 35px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .bot-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--highlight);
+        }
+
+        .bot-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .bot-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .bot-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .bot-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .bot-card:hover .bot-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .bot-title h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--light);
+        }
+
+        .bot-title .bot-username {
+            color: var(--highlight);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .bot-description {
+            color: #b8c1ec;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .bot-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .bot-tag {
+            padding: 6px 15px;
+            background: rgba(233, 69, 96, 0.15);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 20px;
+            color: #ff6b9d;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .bot-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--highlight);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .bot-link:hover {
+            gap: 15px;
+            color: #ff6b9d;
+        }
+
+        .bot-link i {
+            transition: var(--transition);
+        }
+
+        .bot-link:hover i {
+            transform: translateX(-5px);
+        }
+
+        /* قسم الإنجازات */
+        .achievements {
+            background: var(--gradient-secondary);
+            position: relative;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .achievement-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--highlight);
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .achievement-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: var(--highlight);
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .achievement-card:hover .achievement-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .achievement-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .achievement-card p {
+            color: #b8c1ec;
+            font-size: 1rem;
+        }
+
+        /* قسم الروابط */
+        .links {
+            background: var(--primary);
+        }
+
+        .links-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .link-card {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: var(--highlight);
+        }
+
+        .link-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .link-card:hover .link-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .link-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .link-content p {
+            color: #b8c1ec;
+            font-size: 0.95rem;
+        }
+
+        .link-arrow {
+            margin-right: auto;
+            color: var(--highlight);
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: var(--transition);
+        }
+
+        .link-card:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* تصنيف الروابط */
+        .link-category {
+            margin-top: 60px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--highlight);
+            position: relative;
+        }
+
+        .link-category h3 {
+            font-size: 1.8rem;
+            color: var(--highlight);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .link-category h3 i {
+            font-size: 1.5rem;
+        }
+
+        /* لوحة تحكم الروابط */
+        .links-control-panel {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+        }
+
+        .controls-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--highlight);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+        }
+
+        .filter-btn.active {
+            background: var(--gradient-accent);
+            color: white;
+            border-color: var(--highlight);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.2);
+        }
+
+        .links-counter {
+            color: #b8c1ec;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .links-counter span {
+            color: var(--highlight);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* تأثيرات الظهور */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* التذييل */
+        footer {
+            background: var(--secondary);
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--gradient-accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(233, 69, 96, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: #b8c1ec;
+            font-size: 0.9rem;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text p {
+                max-width: 100%;
+            }
+            
+            .hero-bg {
+                width: 100%;
+                clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+            }
+            
+            .floating-card {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .bots-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(26, 26, 46, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transition);
+                z-index: 99;
+                border-left: 1px solid var(--glass-border);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+            }
+            
+            .links-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filters {
+                justify-content: center;
+            }
+            
+            .bots-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .floating-card {
+                width: 250px;
+                height: 350px;
+            }
+            
+            .bot-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .bot-title h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التقدم -->
+    <div class="scroll-progress"></div>
+
+    <!-- الجسيمات المتحركة -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- القائمة العلوية -->
+    <header id="header">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-code logo-icon"></i>
+                    مصطفى عبد سعدون
+                </a>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-link">من أنا</a></li>
+                    <li><a href="#bots" class="nav-link">البوتات</a></li>
+                    <li><a href="#achievements" class="nav-link">الإنجازات</a></li>
+                    <li><a href="#links" class="nav-link">الروابط</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم المقدمة -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>
+المبرمج مصطفى عبد سعدون 
+</h1>
+                    <div class="title">مهندس برمجيات | مطور بوتات | مبرمج عراقي</div>
+                    <p>
+                        مبرمج عراقي متخصص في تطوير التطبيقات والبوتات الذكية والبحث الأكاديمي. أسعى دائماً لتطوير حلول برمجية مبتكرة وتسخير التكنولوجيا لخدمة المجتمع.
+                    </p>
+                    
+                    <div class="cta-buttons">
+                        <a href="#bots" class="btn btn-primary">
+                            <i class="fas fa-robot"></i> بوتاتي
+                        </a>
+                        <a href="#links" class="btn btn-secondary">
+                            <i class="fas fa-external-link-alt"></i> جميع روابطي
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-image fade-in">
+                    <div class="floating-card">
+                        <div class="floating-icons">
+                            <i class="fab fa-telegram floating-icon" style="top: 20%; left: 10%; animation-delay: 0s;"></i>
+                            <i class="fas fa-robot floating-icon" style="top: 70%; left: 20%; animation-delay: 1s;"></i>
+                            <i class="fas fa-brain floating-icon" style="top: 40%; left: 80%; animation-delay: 2s;"></i>
+                            <i class="fab fa-github floating-icon" style="top: 80%; left: 70%; animation-delay: 3s;"></i>
+                            <i class="fas fa-mobile-alt floating-icon" style="top: 30%; left: 60%; animation-delay: 4s;"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="avatar">
+                                <i class="fas fa-user-cog"></i>
+                            </div>
+                            <h3 style="margin-bottom: 10px;">مصطفى عبد سعدون</h3>
+                            <p style="text-align: center; color: #b8c1ec;">Software Engineer & Bot Developer</p>
+                            <div class="social-icons" style="margin-top: 30px;">
+                                <a href="https://www.facebook.com/share/1BpTCGvccj/" class="social-icon" target="_blank">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://www.instagram.com/56_p_?igsh=MXExanB2d3U2aDBoaA==" class="social-icon" target="_blank">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://t.me/P_i56" class="social-icon" target="_blank">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم من أنا -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in" style="font-size: 2.5rem; margin-bottom: 50px; text-align: center;">من أنا</h2>
+            
+            <div class="about-content fade-in" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+                <div style="background: var(--glass-bg); backdrop-filter: blur(10px); border-radius: var(--radius); border: 1px solid var(--glass-border); padding: 40px;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--highlight);">المبرمج مصطفى عبد سعدون</h3>
+                    <p style="margin-bottom: 20px; color: #b8c1ec;">
+                        مهندس برمجيات عراقي متخصص في تطوير التطبيقات والبوتات الذكية والبحث الأكاديمي. لدي خبرة في عدة مجالات برمجية وأعمل على مشاريع متنوعة تهدف إلى خدمة المجتمع.
+                    </p>
+                    <p style="color: #b8c1ec;">
+                        تم إدراجي في عدة موسوعات وقواعد بيانات كشخصية ملحوظة في مجال البرمجة، ولدي تطبيقات منشورة ومشاريع مفتوحة المصدر وأكثر من 10 بوتات ذكية على منصة تليجرام.
+                    </p>
+                </div>
+                
+                <div style="background: var(--glass-bg); backdrop-filter: blur(10px); border-radius: var(--radius); border: 1px solid var(--glass-border); padding: 40px;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--highlight);">التخصصات</h3>
+                    <ul style="list-style: none; color: #b8c1ec;">
+                        <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-robot" style="color: var(--highlight);"></i>
+                            تطوير بوتات تليجرام الذكية
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-mobile-alt" style="color: var(--highlight);"></i>
+                            تطوير تطبيقات الجوال
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-brain" style="color: var(--highlight);"></i>
+                            الذكاء الاصطناعي والتعلم الآلي
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-code" style="color: var(--highlight);"></i>
+                            البرمجيات مفتوحة المصدر
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم البوتات -->
+    <section id="bots" class="bots">
+        <div class="container">
+            <h2 class="section-title fade-in" style="font-size: 2.5rem; margin-bottom: 50px; text-align: center;">البوتات التي طورتها</h2>
+            <p class="fade-in" style="text-align: center; color: #b8c1ec; font-size: 1.2rem; max-width: 800px; margin: 0 auto 50px;">
+                مجموعة من البوتات الذكية التي قمت بتطويرها على منصة تليجرام، تغطي مجالات متنوعة وتقدم خدمات مفيدة للمستخدمين.
+            </p>
+            
+            <div class="bots-grid">
+                <!-- بوت الذكاء الاصطناعي -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>أداة مجموعة بالذكاء الاصطناعي</h3>
+                            <div class="bot-username">@M56Pbot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        بوت ذكي يعمل بالذكاء الاصطناعي مخصص للمجموعات، يقدم إجابات ذكية ومساعدات متقدمة لأعضاء المجموعة.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">ذكاء اصطناعي</span>
+                        <span class="bot-tag">مجموعات</span>
+                        <span class="bot-tag">مساعد ذكي</span>
+                    </div>
+                    <a href="https://t.me/M56Pbot" target="_blank" class="bot-link">
+                        <span>استخدم البوت</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                
+                <!-- بوتات الملازم -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>ملازم برمجيات (مراحل متعددة)</h3>
+                            <div class="bot-username">@Mustafa56p4bot @Mustafa56p3bot @Mustafa56pbot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        مجموعة بوتات تعليمية للملازم الدراسية في تخصص البرمجيات، تغطي المراحل الثانية والثالثة والرابعة.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">تعليمي</span>
+                        <span class="bot-tag">ملازم</span>
+                        <span class="bot-tag">برمجيات</span>
+                    </div>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <a href="https://t.me/Mustafa56p4bot" target="_blank" class="bot-link">
+                            <span>مرحلة رابعة</span>
+                        </a>
+                        <a href="https://t.me/Mustafa56p3bot" target="_blank" class="bot-link">
+                            <span>مرحلة ثالثة</span>
+                        </a>
+                        <a href="https://t.me/Mustafa56pbot" target="_blank" class="bot-link">
+                            <span>مرحلة ثانية</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- بوت تعديل PDF -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>تعديل ملفات PDF</h3>
+                            <div class="bot-username">@Mustafa_56p2_bot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        بوت متخصص في تحرير وتعديل ملفات PDF، يمكنه دمج، تقسيم، وإضافة علامات مائية للملفات.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">PDF</span>
+                        <span class="bot-tag">مستندات</span>
+                        <span class="bot-tag">أدوات</span>
+                    </div>
+                    <a href="https://t.me/Mustafa_56p2_bot" target="_blank" class="bot-link">
+                        <span>استخدم البوت</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                
+                <!-- بوت الترجمة -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>ترجمة</h3>
+                            <div class="bot-username">@Mustafa_56p3_bot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        بوت ترجمة متقدم يدعم لغات متعددة، يمكنه ترجمة النصوص والملفات الصوتية بدقة عالية.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">ترجمة</span>
+                        <span class="bot-tag">لغات</span>
+                        <span class="bot-tag">نصوص</span>
+                    </div>
+                    <a href="https://t.me/Mustafa_56p3_bot" target="_blank" class="bot-link">
+                        <span>استخدم البوت</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                
+                <!-- بوت الذكاء الاصطناعي الشخصي -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>ذكاء اصطناعي</h3>
+                            <div class="bot-username">@Mustafa_56p_bot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        بوت ذكاء اصطناعي شخصي، يمكنه الإجابة على الأسئلة، كتابة النصوص، وحل المشكلات البرمجية.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">ذكاء اصطناعي</span>
+                        <span class="bot-tag">مساعد شخصي</span>
+                        <span class="bot-tag">إجابات</span>
+                    </div>
+                    <a href="https://t.me/Mustafa_56p_bot" target="_blank" class="bot-link">
+                        <span>استخدم البوت</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                
+                <!-- بوت خمن الشخصية -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>خمن الشخصية</h3>
+                            <div class="bot-username">@Mustafa_pp56bot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        بوت ألعاب تفاعلي، حيث يمكن للمستخدمين خمن الشخصيات المشهورة من خلال تلميحات متعددة.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">ألعاب</span>
+                        <span class="bot-tag">ترفيه</span>
+                        <span class="bot-tag">تفاعلي</span>
+                    </div>
+                    <a href="https://t.me/Mustafa_pp56bot" target="_blank" class="bot-link">
+                        <span>استخدم البوت</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                
+                <!-- بوت إيميل مؤقت -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>إيميل مؤقت</h3>
+                            <div class="bot-username">@M_P56p4_bot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        بوت لإنشاء عناوين بريد إلكتروني مؤقتة، مثالي للتسجيل في الخدمات دون استخدام البريد الشخصي.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">بريد</span>
+                        <span class="bot-tag">خصوصية</span>
+                        <span class="bot-tag">أدوات</span>
+                    </div>
+                    <a href="https://t.me/M_P56p4_bot" target="_blank" class="bot-link">
+                        <span>استخدم البوت</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                
+                <!-- بوت لوكو شعار -->
+                <div class="bot-card fade-in">
+                    <div class="bot-header">
+                        <div class="bot-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="bot-title">
+                            <h3>لوكو شعار</h3>
+                            <div class="bot-username">@M_P56p3_bot</div>
+                        </div>
+                    </div>
+                    <div class="bot-description">
+                        بوت تصميم يساعد في إنشاء شعارات احترافية باستخدام الذكاء الاصطناعي، مع خيارات تخصيص متعددة.
+                    </div>
+                    <div class="bot-tags">
+                        <span class="bot-tag">تصميم</span>
+                        <span class="bot-tag">شعارات</span>
+                        <span class="bot-tag">فن</span>
+                    </div>
+                    <a href="https://t.me/M_P56p3_bot" target="_blank" class="bot-link">
+                        <span>استخدم البوت</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="fade-in" style="text-align: center; margin-top: 60px;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--highlight);">إحصائيات البوتات</h3>
+                <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--highlight);">9</div>
+                        <div style="color: #b8c1ec;">إجمالي البوتات</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--highlight);">6+</div>
+                        <div style="color: #b8c1ec;">مجالات متنوعة</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--highlight);">100%</div>
+                        <div style="color: #b8c1ec;">جاهزة للاستخدام</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإنجازات -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title fade-in" style="font-size: 2.5rem; margin-bottom: 50px; text-align: center;">الإنجازات والجوائز</h2>
+            
+            <div class="achievements-grid">
+                <a href="https://apkpure.com/p/xyz.appmaker.bwmhuy" target="_blank" class="achievement-card fade-in" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-mobile-alt achievement-icon"></i>
+                    <h3>تطبيقات منشورة</h3>
+                    <p>تطبيق "محرم في قلبي" المتوفر على منصة APKPure، وهو تطبيق إسلامي يهدف إلى تعزيز الارتباط الروحي.</p>
+                </a>
+                
+                <a href="https://github.com/MUSTAFA56P" target="_blank" class="achievement-card fade-in" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-code achievement-icon"></i>
+                    <h3>مشاريع مفتوحة المصدر</h3>
+                    <p>عدد من المشاريع البرمجية المتاحة على GitHub تغطي مجالات مختلفة في تطوير البرمجيات.</p>
+                </a>
+                
+                <a href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%A8%D8%B1%D9%85%D8%AC_%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%B9%D8%A8%D8%AF_%D8%B3%D8%B9%D8%AF%D9%88%D9%86" target="_blank" class="achievement-card fade-in" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-award achievement-icon"></i>
+                    <h3>تواجد في قواعد بيانات</h3>
+                    <p>تم إدراجي في منصات معرفية مثل "من هم" و"ويكيبيديا" كشخصية ملحوظة في مجال البرمجة.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الروابط -->
+    <section id="links" class="links">
+        <div class="container">
+            <h2 class="section-title fade-in" style="font-size: 2.5rem; margin-bottom: 30px; text-align: center;">جميع روابطي</h2>
+            
+            <!-- لوحة تحكم الروابط -->
+            <div class="links-control-panel fade-in">
+                <div class="controls-title">
+                    <i class="fas fa-sliders-h"></i>
+                    لوحة تحكم الروابط
+                </div>
+                
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">كل الروابط</button>
+                    <button class="filter-btn" data-category="social">التواصل الاجتماعي</button>
+                    <button class="filter-btn" data-category="bots">البوتات</button>
+                    <button class="filter-btn" data-category="dev">المطور والمهنية</button>
+                    <button class="filter-btn" data-category="encyclopedia">الموسوعات</button>
+                </div>
+                
+                <div class="links-counter">
+                    <i class="fas fa-link"></i>
+                    إجمالي الروابط: <span id="totalLinks">35</span> رابط
+                </div>
+            </div>
+            
+            <!-- فئة: التواصل الاجتماعي -->
+            <div class="link-category fade-in" data-category="social">
+                <h3><i class="fas fa-users"></i> التواصل الاجتماعي</h3>
+            </div>
+            
+            <div class="links-container">
+                <a href="https://www.facebook.com/share/1BpTCGvccj/" target="_blank" class="link-card fade-in" data-category="social">
+                    <div class="link-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>فيسبوك - الحساب الرئيسي</h3>
+                        <p>الصفحة الشخصية على فيسبوك</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/%D9%85%D8%B5%D8%B7%D9%81%D9%89-%D8%B9%D8%A8%D8%AF-%D8%B3%D8%B9%D8%AF%D9%88%D9%86-1398053a8?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="link-card fade-in" data-category="social">
+                    <div class="link-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>LinkedIn</h3>
+                        <p>الملف المهني على LinkedIn</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://www.instagram.com/56_p_?igsh=MXExanB2d3U2aDBoaA==" target="_blank" class="link-card fade-in" data-category="social">
+                    <div class="link-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>انستجرام</h3>
+                        <p>حساب انستجرام @56_p_</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://t.me/P_i56" target="_blank" class="link-card fade-in" data-category="social">
+                    <div class="link-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>تليجرام الشخصي</h3>
+                        <p>قناة تليجرام @P_i56</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://www.reddit.com/user/56_p_/?utm_source=share&utm_medium=mweb3x&utm_name=mweb3xcss&utm_term=1&utm_content=share_button" target="_blank" class="link-card fade-in" data-category="social">
+                    <div class="link-icon">
+                        <i class="fab fa-reddit"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>ريديت</h3>
+                        <p>حساب ريديت الشخصي</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://youtube.com/@56_p_?si=ENhTmCgXhLCJdDcf" target="_blank" class="link-card fade-in" data-category="social">
+                    <div class="link-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>يوتيوب</h3>
+                        <p>قناة يوتيوب @56_p_</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- فئة: البوتات -->
+            <div class="link-category fade-in" data-category="bots">
+                <h3><i class="fas fa-robot"></i> البوتات التي طورتها</h3>
+            </div>
+            
+            <div class="links-container">
+                <a href="https://t.me/M56Pbot" target="_blank" class="link-card fade-in" data-category="bots">
+                    <div class="link-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>بوت الذكاء الاصطناعي</h3>
+                        <p>@M56Pbot - بوت ذكي للمجموعات</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://t.me/Mustafa_56p_bot" target="_blank" class="link-card fade-in" data-category="bots">
+                    <div class="link-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>بوت الذكاء الاصطناعي الشخصي</h3>
+                        <p>@Mustafa_56p_bot</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://t.me/Mustafa_56p2_bot" target="_blank" class="link-card fade-in" data-category="bots">
+                    <div class="link-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>بوت تعديل PDF</h3>
+                        <p>@Mustafa_56p2_bot</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://t.me/Mustafa_56p3_bot" target="_blank" class="link-card fade-in" data-category="bots">
+                    <div class="link-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>بوت الترجمة</h3>
+                        <p>@Mustafa_56p3_bot</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- فئة: المطور والمهنية -->
+            <div class="link-category fade-in" data-category="dev">
+                <h3><i class="fas fa-code"></i> المطور والمهنية</h3>
+            </div>
+            
+            <div class="links-container">
+                <a href="https://github.com/MUSTAFA56P" target="_blank" class="link-card fade-in" data-category="dev">
+                    <div class="link-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>GitHub</h3>
+                        <p>حساب GitHub للمشاريع المفتوحة المصدر</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://www.codementor.io/@tnt90mk" target="_blank" class="link-card fade-in" data-category="dev">
+                    <div class="link-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>Codementor</h3>
+                        <p>ملفي كخبير تقني على Codementor</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://apkpure.com/p/xyz.appmaker.bwmhuy" target="_blank" class="link-card fade-in" data-category="dev">
+                    <div class="link-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>تطبيق محرم في قلبي</h3>
+                        <p>تحميل التطبيق من APKPure</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://mustafa56p.netlify.app" target="_blank" class="link-card fade-in" data-category="dev">
+                    <div class="link-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>الموقع الشخصي</h3>
+                        <p>موقعي الشخصي على Netlify</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- فئة: الموسوعات -->
+            <div class="link-category fade-in" data-category="encyclopedia">
+                <h3><i class="fas fa-book"></i> الموسوعات وقواعد البيانات</h3>
+            </div>
+            
+            <div class="links-container">
+                <a href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%A8%D8%B1%D9%85%D8%AC_%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%B9%D8%A8%D8%AF_%D8%B3%D8%B9%D8%AF%D9%88%D9%86" target="_blank" class="link-card fade-in" data-category="encyclopedia">
+                    <div class="link-icon">
+                        <i class="fab fa-wikipedia-w"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>ويكيبيديا</h3>
+                        <p>المبرمج مصطفى عبد سعدون - ويكيبيديا</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://www.marefa.org/User_profile:Must56afa" target="_blank" class="link-card fade-in" data-category="encyclopedia">
+                    <div class="link-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>موسوعة المعرفة</h3>
+                        <p>صفحتي على موسوعة المعرفة</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://manhom.com/%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA/%D9%85%D8%B5%D8%B7%D9%81%D9%89-%D8%B9%D8%A8%D8%AF-%D8%B3%D8%B9%D8%AF%D9%88%D9%86/" target="_blank" class="link-card fade-in" data-category="encyclopedia">
+                    <div class="link-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>من هم (Manhom)</h3>
+                        <p>ملفي في قاعدة بيانات الشخصيات العربية</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+                
+                <a href="https://portal.arid.my/0/ApplicationUsers/GetProfile/0008-7738" target="_blank" class="link-card fade-in" data-category="encyclopedia">
+                    <div class="link-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="link-content">
+                        <h3>منصة أريد (Arid)</h3>
+                        <p>ملفي كباحث ومطور على منصة أريد</p>
+                    </div>
+                    <div class="link-arrow">
+                        <i class="fas fa-arrow-left"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content fade-in">
+                <div class="footer-section">
+                    <h3>مصطفى عبد سعدون</h3>
+                    <p style="color: #b8c1ec; margin-bottom: 20px;">
+                        مهندس برمجيات عراقي متخصص في تطوير التطبيقات والبوتات الذكية والبحث الأكاديمي.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/1BpTCGvccj/" class="social-icon" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/56_p_?igsh=MXExanB2d3U2aDBoaA==" class="social-icon" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://t.me/P_i56" class="social-icon" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="https://github.com/MUSTAFA56P" class="social-icon" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط مهمة</h3>
+                    <ul style="list-style: none; color: #b8c1ec;">
+                        <li style="margin-bottom: 10px;">
+                            <a href="https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D8%A8%D8%B1%D9%85%D8%AC_%D9%85%D8%B5%D8%B7%D9%81%D9%89_%D8%B9%D8%A8%D8%AF_%D8%B3%D8%B9%D8%AF%D9%88%D9%86" style="color: #b8c1ec; text-decoration: none;" target="_blank">
+                                ويكيبيديا
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <a href="https://github.com/MUSTAFA56P" style="color: #b8c1ec; text-decoration: none;" target="_blank">
+                                GitHub
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <a href="#bots" style="color: #b8c1ec; text-decoration: none;">
+                                بوتاتي
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <a href="https://mustafa56p.netlify.app" style="color: #b8c1ec; text-decoration: none;" target="_blank">
+                                الموقع الشخصي
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>التواصل</h3>
+                    <p style="color: #b8c1ec;">
+                        <i class="fas fa-user" style="margin-left: 10px; color: var(--highlight);"></i>
+                        المبرمج مصطفى عبد سعدون
+                    </p>
+                    <p style="color: #b8c1ec; margin-top: 15px;">
+                        <i class="fas fa-map-marker-alt" style="margin-left: 10px; color: var(--highlight);"></i>
+                        العراق
+                    </p>
+                    <p style="color: #b8c1ec; margin-top: 15px;">
+                        <i class="fas fa-robot" style="margin-left: 10px; color: var(--highlight);"></i>
+                        مطور 9 بوتات على تليجرام
+                    </p>
+                </div>
+            </div>
+            
+            <div class="copyright fade-in">
+                <p>جميع الحقوق محفوظة &copy; 2023 المبرمج مصطفى عبد سعدون | مطور بوتات ذكية | تم التصميم بتقنيات حديثة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إنشاء الجسيمات المتحركة
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 10 + 5;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 20 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                
+                const colors = ['#e94560', '#0f3460', '#b8c1ec', '#ff6b9d'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // شريط التقدم
+        function updateScrollProgress() {
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = `${scrollPercent}%`;
+        }
+
+        // تأثير القائمة عند التمرير
+        function updateHeaderOnScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // تأثير الظهور المتدرج للعناصر
+        function fadeInOnScroll() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // القائمة المتنقلة
+        function initMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const navItems = document.querySelectorAll('.nav-link');
+            
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    
+                    // تحديث النشط في القائمة
+                    navItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+        }
+
+        // نظام تصفية الروابط
+        function initLinkFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const linkCards = document.querySelectorAll('.link-card');
+            const linkCategories = document.querySelectorAll('.link-category');
+            const totalLinksElement = document.getElementById('totalLinks');
+            
+            // حساب عدد الروابط
+            totalLinksElement.textContent = linkCards.length;
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // إزالة النشط من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // إضافة النشط للزر المحدد
+                    button.classList.add('active');
+                    
+                    const category = button.getAttribute('data-category');
+                    
+                    // تصفية البطاقات
+                    linkCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        
+                        if (category === 'all' || cardCategory === category) {
+                            card.style.display = 'flex';
+                            card.classList.add('visible');
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    // تصفية الفئات
+                    linkCategories.forEach(categoryElement => {
+                        const catType = categoryElement.getAttribute('data-category');
+                        
+                        if (category === 'all' || catType === category) {
+                            categoryElement.style.display = 'block';
+                            categoryElement.classList.add('visible');
+                        } else {
+                            categoryElement.style.display = 'none';
+                        }
+                    });
+                    
+                    // تأثير لطيف للبطاقات
+                    setTimeout(() => {
+                        const visibleCards = document.querySelectorAll('.link-card[style*="display: flex"]');
+                        visibleCards.forEach((card, index) => {
+                            card.style.transitionDelay = `${index * 0.05}s`;
+                        });
+                    }, 50);
+                });
+            });
+        }
+
+        // تأثيرات النقر على البطاقات
+        function initCardClickEffects() {
+            const cards = document.querySelectorAll('.link-card, .achievement-card, .bot-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (this.tagName === 'A') {
+                        return; // دع الرابط يعمل بشكل طبيعي
+                    }
+                    
+                    // تأثير الاهتزاز الخفيف
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+                
+                // إضافة تأثير الظل عند المرور
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '';
+                });
+            });
+        }
+
+        // تهيئة التأثيرات عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initMobileMenu();
+            initLinkFilters();
+            initCardClickEffects();
+            
+            // التمرير الأولي
+            updateScrollProgress();
+            updateHeaderOnScroll();
+            fadeInOnScroll();
+            
+            // عد الروافق في كل فئة
+            countLinksByCategory();
+        });
+
+        // تحديث التأثيرات عند التمرير
+        window.addEventListener('scroll', function() {
+            updateScrollProgress();
+            updateHeaderOnScroll();
+            fadeInOnScroll();
+        });
+
+        // تحديث التأثيرات عند تغيير حجم النافذة
+        window.addEventListener('resize', function() {
+            fadeInOnScroll();
+        });
+
+        // عد الروابط حسب الفئة
+        function countLinksByCategory() {
+            const categories = ['social', 'bots', 'dev', 'encyclopedia'];
+            const counters = {};
+            
+            categories.forEach(cat => {
+                counters[cat] = document.querySelectorAll(`.link-card[data-category="${cat}"]`).length;
+            });
+            
+            // عرض الأعداد في لوحة التحكم (اختياري)
+            const filterButtons = document.querySelectorAll('.filter-btn:not([data-category="all"])');
+            filterButtons.forEach(button => {
+                const cat = button.getAttribute('data-category');
+                const count = counters[cat];
+                button.innerHTML = `${button.textContent} <span style="font-size:0.8em; background:rgba(255,255,255,0.2); padding:2px 8px; border-radius:10px; margin-right:5px;">${count}</span>`;
+            });
+        }
+
+        // تأثير كتابة النصوص
+        function typeWriterEffect() {
+            const title = document.querySelector('.hero-text h1');
+            if (!title) return;
+            
+            const originalText = title.innerHTML;
+            title.innerHTML = '';
+            
+            let i = 0;
+            const speed = 50;
+            
+            function typeWriter() {
+                if (i < originalText.length) {
+                    title.innerHTML += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, speed);
+                }
+            }
+            
+            setTimeout(typeWriter, 1000);
+        }
+        
+        // تفعيل تأثير الكتابة بعد تحميل الصفحة
+        setTimeout(typeWriterEffect, 500);
+    </script>
+</body>
+</html>
